@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Share - Chia sẻ đề thi IELTS</title>
+    <meta name="description"
+        content="Chia sẻ và xem đề thi IELTS thực tế từ cộng đồng. Cập nhật đề thi Listening, Reading, Writing, Speaking mới nhất.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+            background: #f8fafc;
+            margin: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: #1a73e8;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            margin: 24px auto;
+            max-width: 1100px;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(26, 115, 232, 0.75));
+            z-index: 1;
+        }
+
+        .hero-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 48px;
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin: 0 0 12px;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 32px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title .material-symbols-outlined {
+            color: #1a73e8;
+            font-size: 1.4rem;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            padding: 12px 16px;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filter-field label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .filter-field select {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            background: #f8fafc;
+            cursor: pointer;
+            min-width: 150px;
+            color: #334155;
+        }
+
+        .filter-field select:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: #0f172a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #1e293b;
+        }
+
+        .filter-reset-btn {
+            padding: 8px 16px;
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .filter-reset-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* ===== REVIEWS GRID ===== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .review-display-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .review-display-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .review-card-header {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .review-card-header .review-date {
+            color: #1a73e8;
+            font-weight: 600;
+        }
+
+        .review-card-header .review-location {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* Skill tabs on review cards */
+        .review-skill-tabs {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 0;
+        }
+
+        .review-skill-tab {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: #f8fafc;
+            color: #64748b;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .review-skill-tab:hover {
+            background: #e2e8f0;
+        }
+
+        .review-skill-tab.active {
+            background: #1a73e8;
+            color: #fff;
+            border-color: #1a73e8;
+            font-weight: 600;
+        }
+
+        .review-parts-content {
+            margin-top: 12px;
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: none;
+            flex-grow: 1;
+        }
+
+        .review-parts-content.show {
+            display: block;
+        }
+
+        .review-part-item {
+            margin-bottom: 10px;
+        }
+
+        .review-part-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .review-part-item .part-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 3px;
+        }
+
+        .review-part-item .part-text {
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+            color: #64748b;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .pagination button:hover {
+            background: #f1f5f9;
+        }
+
+        .pagination button.active {
+            background: #1a73e8;
+            color: #fff;
+            border-color: #1a73e8;
+            font-weight: 600;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .no-reviews-msg {
+            text-align: center;
+            color: #94a3b8;
+            padding: 40px;
+            font-size: 0.95rem;
+            grid-column: 1 / -1;
+        }
+
+        /* ===== SUBMISSION FORM ===== */
+        .submit-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px 32px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            margin-bottom: 32px;
+        }
+
+        .submit-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .submit-card-header .material-symbols-outlined {
+            color: #1a73e8;
+        }
+
+        .submit-card-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .form-field input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #f8fafc;
+            color: #334155;
+            transition: border-color 0.2s;
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+            background: #fff;
+        }
+
+        /* Skill Tabs (submission) */
+        .skill-section-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .skill-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .skill-tab-btn {
+            padding: 8px 18px;
+            font-size: 0.84rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            background: #f8fafc;
+            color: #64748b;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .skill-tab-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .skill-tab-btn.active {
+            background: rgba(26, 115, 232, 0.1);
+            color: #1a73e8;
+            border-color: rgba(26, 115, 232, 0.25);
+            font-weight: 600;
+        }
+
+        /* Part inputs */
+        .parts-area {
+            margin-bottom: 16px;
+        }
+
+        .part-input {
+            margin-bottom: 12px;
+        }
+
+        .part-input label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .part-input textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            resize: none;
+            background: #f8fafc;
+            color: #334155;
+            transition: border-color 0.2s;
+        }
+
+        .part-input textarea:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+            background: #fff;
+        }
+
+        .form-error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 32px;
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
+            float: right;
+        }
+
+        .submit-btn:hover {
+            background: #1557b0;
+            box-shadow: 0 6px 16px rgba(26, 115, 232, 0.3);
+        }
+
+        /* ===== CONFIRM MODALS ===== */
+        .hp-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hp-modal-content {
+            background: #fff;
+            width: calc(100% - 80px);
+            max-width: 420px;
+            margin: 40px auto;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .hp-modal-header {
+            padding: 16px 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hp-modal-header.confirm-header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        }
+
+        .hp-modal-header.success-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .hp-modal-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .hp-modal-body {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .hp-modal-footer {
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+
+        .hp-modal-footer .modal-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .hp-modal-footer .modal-btn-cancel {
+            background: #f8f9fa;
+            color: #555;
+            border-right: 1px solid #eee;
+        }
+
+        .hp-modal-footer .modal-btn-cancel:hover {
+            background: #e9ecef;
+        }
+
+        .hp-modal-footer .modal-btn-save {
+            background: #1a73e8;
+            color: #fff;
+        }
+
+        .hp-modal-footer .modal-btn-save:hover {
+            background: #0d47a1;
+        }
+
+        .hp-modal-footer .modal-btn-close {
+            background: #2ecc71;
+            color: #fff;
+        }
+
+        .hp-modal-footer .modal-btn-close:hover {
+            background: #27ae60;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            text-align: center;
+            padding: 24px;
+            color: #94a3b8;
+            font-size: 0.82rem;
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) and (min-width: 601px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 1.7rem;
+            }
+
+            .hero-content {
+                padding: 30px 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 0 16px;
+                height: 52px;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+
+            .hero-section {
+                border-radius: 0;
+                margin: 0 0 8px;
+                min-height: 160px;
+            }
+
+            .hero-content {
+                padding: 24px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero-content p {
+                font-size: 0.88rem;
+            }
+
+            .main-content {
+                padding: 0 12px 32px;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+                margin: 20px 0 12px;
+            }
+
+            .submit-card {
+                padding: 18px 16px;
+                border-radius: 12px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .skill-tab-btn {
+                padding: 7px 14px;
+                font-size: 0.8rem;
+            }
+
+            .filter-bar {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .filter-field select {
+                min-width: 100%;
+            }
+
+            .filter-btn,
+            .filter-reset-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-display-card {
+                padding: 14px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                float: none;
+            }
+
+            .hp-modal-content {
+                width: calc(100% - 32px);
+                margin: 16px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="logo-link">
+                <div class="logo-icon">
+                    <span class="material-symbols-outlined" style="font-size:20px;">school</span>
+                </div>
+                <span class="logo-text">IELTS Share</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section" style="margin-left:auto;margin-right:auto;max-width:1100px;margin-top:24px;">
+        <div class="hero-bg">
+            <div class="hero-bg-overlay"></div>
+            <img class="hero-bg-image"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGG8PkQTMttZkul36zMbZsRHrquouu75b5wEZ32KYaTyPlYwnRV4fltUm2OFxy5fi6spJdZbJSNcDtyQ5nCYmUj8iri9n7w0J-96VyasvXHF_KM_ASm4zeDnN_54ZLlwMs-uCRxC5xEc1sbCmxy2ZzsAF0wVE1Nn9jXhHnu6bXsvpTwF0SxM4KFSL6DjvIKhLceWupHKYrq3XqOPqoIB5L8ZfxaXx_cSFMlWE4-Zsw8ft69cElO5hhUPla8ZmA8uMciYq2285mwsw"
+                alt="Student studying">
+        </div>
+        <div class="hero-content">
+            <h1>Chia sẻ đề thi IELTS thực tế</h1>
+            <p>Cùng cộng đồng chia sẻ đề thi từ các kỳ thi gần nhất. Chuẩn bị thông minh hơn, hiệu quả hơn.</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <!-- ===== APPROVED REVIEWS DISPLAY (ABOVE FORM) ===== -->
+        <h2 class="section-title">
+            <span class="material-symbols-outlined">menu_book</span>
+            Đề thi gần đây
+        </h2>
+
+        <div class="filter-bar">
+            <div class="filter-field">
+                <label for="filterSort">Sắp xếp</label>
+                <select id="filterSort">
+                    <option value="newest">Mới nhất</option>
+                    <option value="oldest">Cũ nhất</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="filterSkill">Lọc theo kỹ năng</label>
+                <select id="filterSkill">
+                    <option value="">-- Tất cả --</option>
+                    <option value="Listening">Listening</option>
+                    <option value="Reading">Reading</option>
+                    <option value="Writing">Writing</option>
+                    <option value="Speaking">Speaking</option>
+                </select>
+            </div>
+            <button class="filter-btn" id="filterBtn">Lọc</button>
+            <button class="filter-reset-btn" id="filterResetBtn">Xoá lọc</button>
+        </div>
+
+        <div id="reviewsDisplay" class="reviews-grid">
+            <p class="no-reviews-msg">Đang tải...</p>
+        </div>
+        <div id="paginationContainer" class="pagination"></div>
+
+        <!-- ===== SUBMISSION FORM (BELOW REVIEWS) ===== -->
+        <h2 class="section-title">
+            <span class="material-symbols-outlined">edit_square</span>
+            Chia sẻ trải nghiệm
+        </h2>
+        <div class="submit-card">
+            <div class="submit-card-header">
+                <span class="material-symbols-outlined">post_add</span>
+                <h3>Gửi đề thi mới</h3>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="examDate">Ngày thi</label>
+                    <input type="date" id="examDate" required>
+                </div>
+                <div class="form-field">
+                    <label for="examLocation">Địa điểm</label>
+                    <input type="text" id="examLocation" placeholder="VD: IDP Hà Nội" required>
+                </div>
+            </div>
+
+            <label class="skill-section-label">Đề thi</label>
+            <div class="skill-tabs" id="submitSkillTabs">
+                <button class="skill-tab-btn active" data-skill="Listening">Listening</button>
+                <button class="skill-tab-btn" data-skill="Reading">Reading</button>
+                <button class="skill-tab-btn" data-skill="Writing">Writing</button>
+                <button class="skill-tab-btn" data-skill="Speaking">Speaking</button>
+            </div>
+            <div class="parts-area" id="submitPartsArea">
+                <!-- Part inputs will render here -->
+            </div>
+
+            <div class="form-error" id="formError"></div>
+            <button class="submit-btn" id="submitBtn">
+                Gửi đề thi
+                <span class="material-symbols-outlined" style="font-size:18px;">send</span>
+            </button>
+            <div style="clear:both;"></div>
+        </div>
+    </main>
+
+    <!-- Confirm Save Modal -->
+    <div class="hp-modal" id="confirmModal">
+        <div class="hp-modal-content">
+            <div class="hp-modal-header confirm-header">
+                <h3>Xác nhận lưu</h3>
+            </div>
+            <div class="hp-modal-body">
+                <p>Bạn có chắc chắn muốn lưu đề thi này không?</p>
+            </div>
+            <div class="hp-modal-footer">
+                <button class="modal-btn modal-btn-cancel" id="confirmCancel">Huỷ</button>
+                <button class="modal-btn modal-btn-save" id="confirmSave">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div class="hp-modal" id="thankModal">
+        <div class="hp-modal-content">
+            <div class="hp-modal-header success-header">
+                <h3>🎉 Cảm ơn đóng góp của bạn!</h3>
+            </div>
+            <div class="hp-modal-body">
+                <p>Đề thi của bạn đã được gửi thành công.<br>Đề sẽ được hiển thị sau khi Admin duyệt.</p>
+            </div>
+            <div class="hp-modal-footer">
+                <button class="modal-btn modal-btn-close" id="thankClose">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        &copy; 2026 IELTS Share. Chia sẻ đề thi IELTS từ cộng đồng.
+    </footer>
+
+    <script src="js/homepage.js"></script>
+</body>
+
+</html>

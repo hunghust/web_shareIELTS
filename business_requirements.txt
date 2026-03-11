@@ -1,0 +1,20 @@
+DỰ ÁN WEBSITE CHIA SẺ ĐỀ THI IELTS
+
+1. Yêu cầu tổng thể
+- Website chia sẻ đề thi IELTS thông qua form nhập liệu và hiển thị các đề thi IELTS đã được chia sẻ và được admin duyệt. 
+
+2. Các trang của website
+- Trang chủ(homepage)
+- Trang đăng nhập cho admin 
+- Trang quản lí cho admin
+Mô tả chi tiết chức năng và yêu cầu bắt buộc của mỗi trang đã được đính kèm trong 3 file riêng biệt homepage_description, login_admin_description và admin_management_description. NHỚ ĐỌC KỸ
+
+3. Yêu cầu kết quả cuối cùng
+- Giao diện và luồng hoạt động của các trang khớp hoàn toàn như trong mô tả chi tiết
+- Giao diện các trang dễ nhìn, dễ sử dụng và responsive trên MỌI LOẠI THIẾT BỊ(desktop,tablet,mobile phone,…)
+- Giao diện phù hợp với môi trường giáo dục, đặc biệt trong lĩnh vực IELTS
+
+
+
+
+

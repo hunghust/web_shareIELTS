@@ -1,0 +1,10 @@
+1. Yêu cầu tổng thể
+- Code hệ thống chạy đúng luồng hoạt động như mô tả
+- Code dễ chỉnh sửa,cập nhật
+- Code hệ thống chạy ổn trên môi trường localhost và dễ điều chỉnh để publish lên hosting thật
+
+2. Công nghệ sử dụng
+- Frontend: Tự chọn
+- Backend: Tự chọn
+- Database: MySQL, thông tin cấu hình có trong file .env trong thư mục dự án
+

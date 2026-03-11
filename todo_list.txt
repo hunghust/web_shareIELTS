@@ -1,0 +1,50 @@
+Checklist các công việc cần làm, làm xong các mục nào trong mỗi phase thì tích vào các mục đó để dễ theo dõi.
+
+Phase 1: Lựa chọn công nghệ
+[ ] Đọc thật kỹ yêu cầu trong các file business_requirements, technical requirements, homepage_description, login_admin_description, admin_management_description. 
+[ ] Lựa chọn công nghệ frontend tối ưu.
+[ ] Lựa chọn công nghệ backend tối ưu.
+
+Phase 2: Setup
+[ ] Cài đặt tất cả các thư viện cần thiết.
+[ ] Tạo file kết nối database, thông tin kết nối ở file .env
+
+Phase 3: Tạo database
+[ ] Phân tích chi tiết hệ thống dựa trên các file homepage_description, login_admin_description, admin_management_description để xác định đầy đủ các bảng, các trường trong bảng
+[ ] Viết FULL mã SQL tạo đầy đủ các bảng cho hệ thống và chạy lệnh tạo trực tiếp các bảng đó trên MySQL server với thông tin kết nối ở file .env
+[ ] Chạy lệnh tạo dữ liệu mẫu (Seed data) cho các bảng đã tạo trên MySQL server đó để lúc chạy test
+
+Phase 4: Tạo trang đăng nhập cho admin
+[ ] Đọc kỹ yêu cầu trong file login_admin_description
+[ ] Tạo file login_admin.html
+[ ] Viết code frontend tạo phần header
+[ ] Viết code frontend tạo form đăng nhập , modal đổi mật khẩu và viết code/cập nhật các file backend tương ứng
+[ ] Đảm bảo sau khi đăng nhập thành công thì sẽ chuyển hướng tới trang quản lí cho admin admin_management.html
+[ ] Trang trí thêm trang cho đẹp,chuyên nghiệp và đảm bảo responsive trên các thiết bị
+[ ] Hoàn thành, chạy thử trang đăng nhập admin trên localhost để check, kiểm tra
+
+Phase 5: Tạo trang quản lí cho admin
+[ ] Đọc kỹ yêu cầu trong file admin_management_description
+[ ] Tạo file admin_management.html
+[ ] Viết code frontend tạo phần header
+[ ] Viết code frontend tạo khung chứa đề thi và viết code/cập nhật các file backend tương ứng
+[ ] Viết code frontend tạo modal Chỉnh sửa và viết code/cập nhật các file backend tương ứng
+[ ] Viết code frontend tạo modal Xác nhận xoá và viết code/cập nhật các file backend tương ứng
+[ ] Viết code frontend tạo modal Xác nhận duyệt và viết code/cập nhật các file backend tương ứng
+[ ] Trang trí thêm trang cho đẹp,chuyên nghiệp và đảm bảo responsive trên các thiết bị
+[ ] Hoàn thành, chạy thử trang quản lí cho admin trên localhost để check, kiểm tra
+
+Phase 6: Tạo trang chủ
+[ ] Đọc kỹ yêu cầu trong file homepage_description
+[ ] Tạo file homepage.html
+[ ] Viết code frontend tạo phần header
+[ ] Viết code frontend tạo phần đầu(phần chia sẻ đề thi) và viết code/cập nhật các file backend tương ứng
+[ ] Viết code frontend tạo phần tiếp(phần hiển thị đề thi) và viết code/cập nhật các file backend tương ứng
+[ ] Trang trí thêm trang cho đẹp,chuyên nghiệp và đảm bảo responsive trên các thiết bị
+[ ] Hoàn thành, chạy thử trang chủ trên localhost để check, kiểm tra
+
+Phase 7: Hoàn thiện và kiểm thử
+[ ] Triển khai,chạy thử website trên localhost để tôi check
+[ ] Sửa lỗi,điều chỉnh (nếu có feedback từ tôi)
+[ ] Hướng dẫn tôi cách để từ thư mục web_shareIELTS chứa các file code và file database .sql hiện tại có thể demo được web cho khách xem bằng Ngrok 
+[ ] Hướng dẫn tôi cách điều chỉnh,cấu hình thư mục web_shareIELTS chứa các file code và file database .sql cũng như các bước liên quan để triển khai website lên Internet với hosting,domain khách hàng đã mua 

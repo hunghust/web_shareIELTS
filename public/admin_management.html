@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đề thi - Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .admin-filter-bar {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding: 14px 18px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .admin-filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .admin-filter-field label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .admin-filter-field select {
+            padding: 7px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            background: #fff;
+            cursor: pointer;
+            min-width: 140px;
+        }
+
+        .admin-filter-bar .btn {
+            padding: 7px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* ===== TABLE ===== */
+        .reviews-table-wrapper {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .reviews-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 0.88rem;
+        }
+
+        .reviews-table thead th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 14px;
+            text-align: left;
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+
+        .reviews-table thead th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        .reviews-table thead th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        .reviews-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .reviews-table tbody tr:hover {
+            background: #f0f6ff;
+        }
+
+        .reviews-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .reviews-table td {
+            padding: 11px 14px;
+            vertical-align: middle;
+        }
+
+        /* Skill badges in table */
+        .skill-badges {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .skill-badge {
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: #e8f0fe;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        /* Status badge */
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        /* Action buttons in table */
+        .table-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+
+        .table-actions .btn {
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        /* ===== PAGINATION ===== */
+        .admin-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .admin-pagination button {
+            padding: 7px 13px;
+            font-size: 0.84rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            color: #555;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .admin-pagination button:hover {
+            background: #e9ecef;
+        }
+
+        .admin-pagination button.active {
+            background: #1a73e8;
+            color: #fff;
+            border-color: #1a73e8;
+            font-weight: 600;
+        }
+
+        .admin-pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ========== EDIT MODAL ========== */
+        #editModal {
+            padding: 0;
+        }
+
+        #editModal .modal-content {
+            width: calc(100% - 80px);
+            max-width: 560px;
+            max-height: calc(100vh - 80px);
+            margin: 40px auto;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .edit-modal-header {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .edit-modal-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .edit-modal-header .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .edit-modal-header .close-btn:hover {
+            opacity: 1;
+        }
+
+        .edit-modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+        }
+
+        /* Skill Tabs in edit modal */
+        .skill-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 14px;
+            border-bottom: none;
+            flex-wrap: wrap;
+        }
+
+        .skill-tab {
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #f8f9fa;
+            color: #555;
+            transition: all 0.2s;
+            border-bottom: none;
+        }
+
+        .skill-tab:hover {
+            background: #e9ecef;
+        }
+
+        .skill-tab.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .part-content {
+            margin-bottom: 12px;
+        }
+
+        .part-content label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: #444;
+        }
+
+        .part-content textarea {
+            width: 100%;
+            height: 80px;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            box-sizing: border-box;
+            resize: none;
+            transition: border-color 0.2s;
+        }
+
+        .part-content textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.15);
+        }
+
+        .edit-modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #eee;
+            background: #fafafa;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .edit-modal-footer .btn {
+            padding: 8px 24px;
+            font-size: 0.9rem;
+        }
+
+        /* ========== CONFIRM MODALS ========== */
+        #deleteModal .modal-content,
+        #approveModal .modal-content {
+            width: calc(100% - 80px);
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .confirm-modal-header {
+            padding: 16px 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .confirm-modal-header.delete-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff;
+        }
+
+        .confirm-modal-header.approve-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #fff;
+        }
+
+        .confirm-modal-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .confirm-modal-body {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .confirm-modal-footer {
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+
+        .confirm-modal-footer .btn {
+            flex: 1;
+            border-radius: 0;
+            padding: 12px;
+            font-size: 0.9rem;
+            border: none;
+        }
+
+        .confirm-modal-footer .btn-cancel {
+            background: #f8f9fa;
+            color: #555;
+            border-right: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .confirm-modal-footer .btn-cancel:hover {
+            background: #e9ecef;
+        }
+
+        .confirm-modal-footer .btn-confirm-delete {
+            background: var(--error-color);
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .confirm-modal-footer .btn-confirm-delete:hover {
+            background: #c0392b;
+        }
+
+        .confirm-modal-footer .btn-confirm-approve {
+            background: var(--success-color);
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .confirm-modal-footer .btn-confirm-approve:hover {
+            background: #27ae60;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .admin-filter-bar {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .admin-filter-field select {
+                min-width: 110px;
+                font-size: 0.82rem;
+            }
+
+            .reviews-table {
+                font-size: 0.82rem;
+            }
+
+            .reviews-table thead th,
+            .reviews-table td {
+                padding: 8px 10px;
+            }
+
+            .table-actions .btn {
+                padding: 4px 8px;
+                font-size: 0.72rem;
+            }
+
+            .skill-badge {
+                font-size: 0.68rem;
+                padding: 2px 6px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 8px;
+                padding: 12px 16px;
+                text-align: center;
+            }
+
+            header>div {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            #adminName {
+                font-size: 0.85rem;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            #editModal .modal-content {
+                width: calc(100% - 32px);
+                max-height: calc(100vh - 32px);
+                margin: 16px auto;
+                border-radius: 10px;
+            }
+
+            .edit-modal-header {
+                padding: 12px 14px;
+            }
+
+            .edit-modal-header h3 {
+                font-size: 0.95rem;
+            }
+
+            .edit-modal-body {
+                padding: 12px 14px;
+            }
+
+            .skill-tabs {
+                gap: 3px;
+            }
+
+            .skill-tab {
+                padding: 6px 10px;
+                font-size: 0.78rem;
+            }
+
+            .part-content textarea {
+                height: 70px;
+                font-size: 0.82rem;
+            }
+
+            .edit-modal-footer {
+                padding: 10px 14px;
+            }
+
+            .edit-modal-footer .btn {
+                padding: 7px 18px;
+                font-size: 0.85rem;
+            }
+
+            #deleteModal .modal-content,
+            #approveModal .modal-content {
+                width: calc(100% - 32px);
+                margin: 16px auto;
+            }
+
+            .confirm-modal-body {
+                padding: 16px;
+                font-size: 0.88rem;
+            }
+
+            .confirm-modal-footer .btn {
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="/" class="logo">IELTS Share Admin</a>
+        <div>
+            <span id="adminName" style="margin-right: 10px;"></span>
+            <button id="logoutBtn" class="btn btn-outline">Đăng xuất</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="admin-header">
+            <h2>Danh sách Đề thi</h2>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="admin-filter-bar">
+            <div class="admin-filter-field">
+                <label for="adminFilterSort">Sắp xếp</label>
+                <select id="adminFilterSort">
+                    <option value="newest">Mới nhất</option>
+                    <option value="oldest">Cũ nhất</option>
+                </select>
+            </div>
+            <div class="admin-filter-field">
+                <label for="adminFilterStatus">Trạng thái</label>
+                <select id="adminFilterStatus">
+                    <option value="">Tất cả</option>
+                    <option value="approved">Đã duyệt</option>
+                    <option value="pending">Chờ duyệt</option>
+                </select>
+            </div>
+            <button class="btn btn-outline" id="adminFilterResetBtn">Xoá lọc</button>
+        </div>
+
+        <!-- Table -->
+        <div class="reviews-table-wrapper">
+            <table class="reviews-table">
+                <thead>
+                    <tr>
+                        <th>Ngày thi</th>
+                        <th>Địa điểm</th>
+                        <th>Kỹ năng</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="reviewsTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center;padding:20px;color:#999;">Đang tải...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div id="adminPaginationContainer" class="admin-pagination"></div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="edit-modal-header">
+                <h3>Chỉnh sửa Đề thi</h3>
+                <button class="close-btn" id="closeEditModal">&times;</button>
+            </div>
+
+            <div class="edit-modal-body" id="editModalContent">
+                <div class="skill-tabs" id="skillTabs">
+                    <button class="skill-tab active" data-skill="Listening">Listening</button>
+                    <button class="skill-tab" data-skill="Reading">Reading</button>
+                    <button class="skill-tab" data-skill="Writing">Writing</button>
+                    <button class="skill-tab" data-skill="Speaking">Speaking</button>
+                </div>
+                <div id="partsContainer">
+                    <!-- Parts inputs generated here -->
+                </div>
+            </div>
+
+            <div class="edit-modal-footer">
+                <button class="btn btn-primary" id="saveEditBtn">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="confirm-modal-header delete-header">
+                <h3>⚠️ Xác nhận xoá</h3>
+            </div>
+            <div class="confirm-modal-body">
+                <p>Bạn có chắc chắn muốn xoá đề thi này không?<br>Hành động này không thể hoàn tác.</p>
+            </div>
+            <div class="confirm-modal-footer">
+                <button class="btn btn-cancel" id="cancelDelete">Huỷ</button>
+                <button class="btn btn-confirm-delete" id="confirmDelete">Xoá</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Approve Modal -->
+    <div id="approveModal" class="modal">
+        <div class="modal-content">
+            <div class="confirm-modal-header approve-header">
+                <h3>✅ Xác nhận duyệt</h3>
+            </div>
+            <div class="confirm-modal-body">
+                <p>Bạn có chắc chắn muốn duyệt đề thi này không?<br>Đề thi sẽ được hiển thị công khai.</p>
+            </div>
+            <div class="confirm-modal-footer">
+                <button class="btn btn-cancel" id="cancelApprove">Huỷ</button>
+                <button class="btn btn-confirm-approve" id="confirmApprove">Duyệt</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin_management.js"></script>
+</body>
+
+</html>

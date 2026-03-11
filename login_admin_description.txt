@@ -1,0 +1,5 @@
+2. Trang đăng nhập cho admin 
+
+- Chức năng: Trang đăng nhập bảo mật cho admin
+- Yêu cầu bắt buộc:
+Form đăng nhập với các input tên đăng nhập và mật khẩu và có nút đổi mật khẩu ở dưới, ấn vào thì sẽ có modal đổi mật khẩu hiện lên để đổi và cập nhật tên đăng nhập và mật khẩu. Sau khi đăng nhập thành công ở trang này sẽ chuyển hướng sang trang quản lí cho admin

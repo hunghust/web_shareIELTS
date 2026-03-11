@@ -1,0 +1,10 @@
+3. Trang quản lí cho admin
+
+- Chức năng: Dùng để chỉnh sửa,xoá đề thi và duyệt/huỷ duyệt đề thi
+- Yêu cầu bắt buộc:
+Là 1 khung chứa tất cả các đề thi đã được submit ở trang homepage theo từng ngày( thứ tự từ ngày gần đây nhất trở về trước) cùng với 3 nút Chỉnh sửa, Xoá và Duyệt ở mỗi đề
++ Khi ấn vào nút Chỉnh sửa thì sẽ có modal chỉnh sửa hiện lên , ở đó sẽ hiển thị 4 nút ứng với 4 kỹ năng,ấn vào nút nào thì nút đó bôi đậm và ở dưới sẽ hiển thị nội dung các part của kỹ năng đó của đề thi đó đã được user nhập và có thể chỉnh sửa được, ấn thêm lần nữa vào nút đó thì nút đó trở về bình thường và thu gọn nội dung. Mặc định ban đầu khi mở modal chỉnh sửa thì nút Speaking được bôi đậm và hiển thị nội dung các part của kỹ năng đó. Ở dưới cùng modal Chỉnh sửa có nút Lưu để lưu nội dung của đề thi
+
++ Khi ấn vào nút Xoá thì sẽ có modal xác nhận lại hiện lên, xác nhận xoá thì sẽ xoá đề thi đó 
+
++ Khi ấn vào nút Duyệt thì sẽ có modal xác nhận lại hiện lên, xác nhận duyệt thì sẽ duyệt đề thi đó
